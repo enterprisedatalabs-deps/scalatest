@@ -1576,7 +1576,7 @@ object NonEmptyString {
     * @return a <code>NonEmptyString</code> containing the elements of the given <code>Iterable</code>, if non-empty, wrapped in
     *     a <code>Some</code>; else <code>None</code> if the <code>Iterable</code> is empty
     */
-  def from(seq: Iterable[Char]): Option[NonEmptyString] =
+  def from[T](seq: Iterable[Char]): Option[NonEmptyString] =
     seq.headOption match {
       case None => None
       case Some(first) => Some(new NonEmptyString(seq.mkString))

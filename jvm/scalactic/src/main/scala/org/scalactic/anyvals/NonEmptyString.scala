@@ -1539,8 +1539,8 @@ object NonEmptyString {
   /**
    * Constructs a new <code>NonEmptyString</code> given at least one element.
    *
-   * This overload requires a string literal at compile time and rejects empty
-   * string literals or non-literals with a compile-time error.
+   * An empty string literal is rejected with a compile-time error. A string that is not a literal
+   * is checked at run time: if it is empty, this method throws an <code>AssertionError</code>.
    *
    * @param s the <code>String</code> represented by this <code>NonEmptyString</code>
    */
@@ -1648,17 +1648,13 @@ private[scalactic] object NonEmptyStringMacro {
     val notValidMsg =
       "NonEmptyString.apply can only be invoked on String literals that are non-empty, "+
       "like NonEmptyString(\"1\")."
-    val notLiteralMsg =
-      "NonEmptyString.apply can only be invoked on String literals, like NonEmptyString(\"1\")."+
-      " Please use NonEmptyString.from instead."
 
     s.tree match {
       case Literal(stringConst) =>
         val literalValue = stringConst.value.toString
         if (!isValid(literalValue))
           c.abort(c.enclosingPosition, notValidMsg)
-      case _ =>
-        c.abort(c.enclosingPosition, notLiteralMsg)
+      case _ => // Not a literal: ensuringValid checks it at run time
     }
     c.universe.reify { NonEmptyString.ensuringValid(s.splice) }
   }
