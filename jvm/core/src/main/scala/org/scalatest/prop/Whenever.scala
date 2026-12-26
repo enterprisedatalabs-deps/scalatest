@@ -109,6 +109,6 @@ trait Whenever {
   // SKIP-DOTTY-START 
   def whenever[T](condition: Boolean)(fun: => T)(implicit wa: WheneverAsserting[T]): wa.Result =
   // SKIP-DOTTY-END
-  //DOTTY-ONLY def whenever[T](condition: Boolean)(fun: => T)(using wa: WheneverAsserting[T]): wa.Result =
+  //DOTTY-ONLY def whenever[T](condition: Boolean)(fun: => T)(implicit wa: WheneverAsserting[T]): wa.Result =
     wa.whenever(condition)(fun)
 }

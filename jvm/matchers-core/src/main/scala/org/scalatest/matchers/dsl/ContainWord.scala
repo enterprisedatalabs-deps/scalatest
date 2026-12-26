@@ -248,7 +248,7 @@ final class ContainWord {
       override def toString: String = "contain an " + Prettifier.default(anMatcher)
     }
 
-  //DOTTY-ONLY infix def oneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Containing] = {
+  //DOTTY-ONLY infix def oneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Containing] = {
   // SKIP-DOTTY-START
   def oneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Containing] = {
   // SKIP-DOTTY-END  
@@ -295,7 +295,7 @@ final class ContainWord {
     }
   }
 
-  //DOTTY-ONLY infix def atLeastOneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
+  //DOTTY-ONLY infix def atLeastOneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-START
   def atLeastOneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-END  
@@ -342,7 +342,7 @@ final class ContainWord {
     }
   }
   
-  //DOTTY-ONLY infix def noneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Containing] = {
+  //DOTTY-ONLY infix def noneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Containing] = {
   // SKIP-DOTTY-START
   def noneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Containing] = {
   // SKIP-DOTTY-END  
@@ -438,7 +438,7 @@ final class ContainWord {
     }
   }
   
-  //DOTTY-ONLY infix def only(right: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
+  //DOTTY-ONLY infix def only(right: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-START
   def only(right: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-END  
@@ -466,7 +466,7 @@ final class ContainWord {
     }
   }
 
-  //DOTTY-ONLY infix def inOrderOnly(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Sequencing] = {
+  //DOTTY-ONLY infix def inOrderOnly(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Sequencing] = {
   // SKIP-DOTTY-START
   def inOrderOnly(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Sequencing] = {
   // SKIP-DOTTY-END  
@@ -492,7 +492,7 @@ final class ContainWord {
     }
   }
   
-  //DOTTY-ONLY infix def allOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
+  //DOTTY-ONLY infix def allOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-START
   def allOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-END
@@ -542,7 +542,7 @@ final class ContainWord {
     }
   }
   
-  //DOTTY-ONLY infix def inOrder(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Sequencing] = {
+  //DOTTY-ONLY infix def inOrder(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Sequencing] = {
   // SKIP-DOTTY-START
   def inOrder(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Sequencing] = {
   // SKIP-DOTTY-END  
@@ -589,7 +589,7 @@ final class ContainWord {
     }
   }
   
-  //DOTTY-ONLY infix def atMostOneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(using prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
+  //DOTTY-ONLY infix def atMostOneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-START
   def atMostOneOf(firstEle: Any, secondEle: Any, remainingEles: Any*)(implicit prettifier: Prettifier, pos: source.Position): MatcherFactory1[Any, Aggregating] = {
   // SKIP-DOTTY-END  

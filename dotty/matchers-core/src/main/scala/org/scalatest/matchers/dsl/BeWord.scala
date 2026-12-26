@@ -234,7 +234,7 @@ final class BeWord {
    * </p>
    */
   @deprecated("The deprecation period for the be === syntax has expired. Please use should equal, should ===, shouldEqual, should be, or shouldBe instead.")
-  infix def ===(right: Any)(using pos: source.Position): Matcher[Any] = {
+  infix def ===(right: Any)(implicit pos: source.Position): Matcher[Any] = {
     throw new NotAllowedException(FailureMessages.beTripleEqualsNotAllowed, pos)
   }
 
@@ -247,7 +247,7 @@ final class BeWord {
    *                          ^
    * </pre>
    **/
-  infix def a(right: Symbol)(using prettifier: Prettifier, pos: source.Position): Matcher[AnyRef] =
+  infix def a(right: Symbol)(implicit prettifier: Prettifier, pos: source.Position): Matcher[AnyRef] =
     new Matcher[AnyRef] {
       def apply(left: AnyRef): MatchResult = matchSymbolToPredicateMethod(left, right, true, true, prettifier, pos)
       override def toString: String = "be a " + prettifier(right)
@@ -300,7 +300,7 @@ final class BeWord {
    *                        ^
    * </pre>
    **/
-  infix def an(right: Symbol)(using prettifier: Prettifier, pos: source.Position): Matcher[AnyRef] =
+  infix def an(right: Symbol)(implicit prettifier: Prettifier, pos: source.Position): Matcher[AnyRef] =
     new Matcher[AnyRef] {
       def apply(left: AnyRef): MatchResult = matchSymbolToPredicateMethod(left, right, true, false, prettifier, pos)
       override def toString: String = "be an " + Prettifier.default(right)
@@ -458,7 +458,7 @@ final class BeWord {
    *               ^
    * </pre>
    **/
-  infix def apply(right: Symbol)(using prettifier: Prettifier, pos: source.Position): Matcher[AnyRef] =
+  infix def apply(right: Symbol)(implicit prettifier: Prettifier, pos: source.Position): Matcher[AnyRef] =
     new Matcher[AnyRef] {
       def apply(left: AnyRef): MatchResult = matchSymbolToPredicateMethod(left, right, false, false, prettifier, pos)
       override def toString: String = "be (" + Prettifier.default(right) + ")"
