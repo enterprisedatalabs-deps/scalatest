@@ -74,7 +74,7 @@ object Emptiness {
    * @tparam ITR any subtype of <code>org.scalactic.ColCompatHelper.Iterable</code>
    * @return <code>Emptiness[ITR[E]]</code> that supports <code>org.scalactic.ColCompatHelper.Iterable</code> in <code>be empty</code> syntax
    */
-  implicit def emptinessOfIterable[E, ITR[e] <: Iterable[e]]: Emptiness[ITR[E]] =
+  implicit def emptinessOfGenTraversable[E, ITR[e] <: Iterable[e]]: Emptiness[ITR[E]] =
     new Emptiness[ITR[E]] {
       def isEmpty(itr: ITR[E]): Boolean = itr.isEmpty
     }

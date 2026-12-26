@@ -1626,7 +1626,7 @@ object NonEmptyString {
     * @param nonEmptyString the <code>NonEmptyString</code> to convert to a <code>IterableOnce[Char]</code>
     * @return a <code>IterableOnce[Char]</code> containing the elements, in order, of this <code>NonEmptyString</code>
     */
-  implicit def nonEmptyStringToIterableOnceOfChar(nonEmptyString: NonEmptyString): IterableOnce[Char] = nonEmptyString.theString
+  implicit def nonEmptyStringToGenTraversableOnceOfChar(nonEmptyString: NonEmptyString): IterableOnce[Char] = nonEmptyString.theString
 
   implicit def nonEmptyStringToPartialFunction(nonEmptyString: NonEmptyString): PartialFunction[Int, Char] =
     new PartialFunction[Int, Char] {

@@ -281,7 +281,7 @@ trait ContainingStandardImplicits extends JavaContainingImplicits {
     * @tparam ITR any subtype of <code>Iterable</code>
     * @return <code>Containing[TRAV[E]]</code> that supports <code>Iterable</code> in relevant <code>contain</code> syntax
     */
-  implicit def containingNatureOfIterable[E, ITR[e] <: Iterable[e]](implicit equality: Equality[E]): Containing[ITR[E]] =
+  implicit def containingNatureOfGenTraversable[E, ITR[e] <: Iterable[e]](implicit equality: Equality[E]): Containing[ITR[E]] =
     new Containing[ITR[E]] {
       def contains(itr: ITR[E], ele: Any): Boolean = {
         equality match {
@@ -318,8 +318,8 @@ trait ContainingStandardImplicits extends JavaContainingImplicits {
     * @tparam ITR subtype of <code>Iterable</code>
     * @return <code>Containing</code> of type <code>ITR[E]</code>
     */
-  implicit def convertEqualityToIterableContaining[E, ITR[e] <: Iterable[e]](equality: Equality[E]): Containing[ITR[E]] =
-    containingNatureOfIterable(equality)
+  implicit def convertEqualityToGenTraversableContaining[E, ITR[e] <: Iterable[e]](equality: Equality[E]): Containing[ITR[E]] =
+    containingNatureOfGenTraversable(equality)
 
   // OPT so that it will work with Some also, but it doesn't work with None
   /**

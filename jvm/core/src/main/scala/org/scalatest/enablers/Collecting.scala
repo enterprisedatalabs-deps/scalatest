@@ -63,13 +63,27 @@ trait Collecting[E, C] {
   def sizeOf(collection: C): Int
 
   /**
+   * Returns a <code>GenTraversable[E]</code> containing the same elements (in the same
+   * order, if the original collection had a defined order), as the passed <code>collection</code> .
+   *
+   * <p>
+   * This is the method to implement in a <code>Collecting</code> of your own. To call it, use <code>iterableFrom</code>.
+   * </p>
+   *
+   * @param collection a <code>collection</code> to check the size of
+   * @return a <code>GenTraversable[E]</code> containing the same elements as the passed <code>collection</code>
+   */
+  @deprecated("Please call iterableFrom instead. Until this method is removed, it is still the one to implement.", "3.3.0")
+  def genTraversableFrom(collection: C): Iterable[E]
+
+  /**
    * Returns a <code>Iterable[E]</code> containing the same elements (in the same
    * order, if the original collection had a defined order), as the passed <code>collection</code> .
    *
    * @param collection a <code>collection</code> to check the size of
    * @return a <code>Iterable[E]</code> containing the same elements as the passed <code>collection</code>
    */
-  def iterableFrom(collection: C): Iterable[E]
+  def iterableFrom(collection: C): Iterable[E] = genTraversableFrom(collection)
 }
 
 /**
@@ -91,13 +105,13 @@ object Collecting {
    * @tparam ITR any subtype of <code>Iterable</code>
    * @return <code>Collecting[E, TRAV[E]]</code> that supports <code>Iterable</code> in <code>loneElement</code> syntax
    */
-  implicit def collectingNatureOfIterable[E, ITR[e] <: Iterable[e]]: Collecting[E, ITR[E]] = 
+  implicit def collectingNatureOfGenTraversable[E, ITR[e] <: Iterable[e]]: Collecting[E, ITR[E]] = 
     new Collecting[E, ITR[E]] {
       def loneElementOf(trav: ITR[E]): Option[E] = {
         if (trav.size == 1) Some(trav.head) else None
       }
       def sizeOf(trav: ITR[E]): Int = trav.size
-      def iterableFrom(collection: ITR[E]): Iterable[E] = collection
+      def genTraversableFrom(collection: ITR[E]): Iterable[E] = collection
     }
 
   /**
@@ -112,7 +126,7 @@ object Collecting {
         if (array.size == 1) Some(array.head) else None
       }
       def sizeOf(array: Array[E]): Int = array.length
-      def iterableFrom(collection: Array[E]): Iterable[E] = collection
+      def genTraversableFrom(collection: Array[E]): Iterable[E] = collection
     }
 
   /**
@@ -126,7 +140,7 @@ object Collecting {
         if (string.size == 1) Some(string.head) else None
       }
       def sizeOf(string: String): Int = string.length
-      def iterableFrom(collection: String): Iterable[Char] = collection.toVector
+      def genTraversableFrom(collection: String): Iterable[Char] = collection.toVector
     }
 
   /**
@@ -142,7 +156,7 @@ object Collecting {
         if (coll.size == 1) Some(coll.iterator.next) else None
       }
       def sizeOf(coll: JCOL[E]): Int = coll.size
-      def iterableFrom(collection: JCOL[E]): Iterable[E] = {
+      def genTraversableFrom(collection: JCOL[E]): Iterable[E] = {
         import scala.collection.JavaConverters._
         /*
         This is what asScala does, to make sure it keeps the order of Lists
@@ -178,7 +192,7 @@ object Collecting {
         /*
         Original order needs to be preserved
         */
-      def iterableFrom(collection: JMAP[K, V]): Iterable[org.scalatest.Entry[K, V]] = {
+      def genTraversableFrom(collection: JMAP[K, V]): Iterable[org.scalatest.Entry[K, V]] = {
         import scala.collection.JavaConverters._
         collection.entrySet.iterator.asScala.map(entry => org.scalatest.Entry(entry.getKey, entry.getValue)).toList
       }
@@ -196,7 +210,7 @@ object Collecting {
       def loneElementOf(every: EVERY[E]): Option[E] =
         if (every.size == 1) Some(every.head) else None
       def sizeOf(every: EVERY[E]): Int = every.size
-      def iterableFrom(collection: EVERY[E]): Iterable[E] = collection.toVector
+      def genTraversableFrom(collection: EVERY[E]): Iterable[E] = collection.toVector
     }
 
 }

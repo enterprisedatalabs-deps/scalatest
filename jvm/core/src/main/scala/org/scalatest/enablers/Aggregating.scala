@@ -466,7 +466,7 @@ trait AggregatingStandardImplicits extends AggregatingJavaImplicits {
     * @tparam ITR any subtype of <code>Iterable</code>
     * @return <code>Aggregating[ITR[E]]</code> that supports <code>Iterable</code> in relevant <code>contain</code> syntax
     */
-  implicit def aggregatingNatureOfIterable[E, ITR[e] <: Iterable[e]](implicit equality: Equality[E]): Aggregating[ITR[E]] =
+  implicit def aggregatingNatureOfGenTraversable[E, ITR[e] <: Iterable[e]](implicit equality: Equality[E]): Aggregating[ITR[E]] =
     new Aggregating[ITR[E]] {
       def containsAtLeastOneOf(itr: ITR[E], elements: scala.collection.Seq[Any]): Boolean = {
         itr.exists((e: E) => elements.exists((ele: Any) => equality.areEqual(e, ele)))
@@ -502,8 +502,8 @@ trait AggregatingStandardImplicits extends AggregatingJavaImplicits {
     * @tparam TRAV subtype of <code>Iterable</code>
     * @return <code>Aggregating</code> of type <code>TRAV[E]</code>
     */
-  implicit def convertEqualityToIterableAggregating[E, ITR[e] <: Iterable[e]](equality: Equality[E]): Aggregating[ITR[E]] =
-    aggregatingNatureOfIterable(equality)
+  implicit def convertEqualityToGenTraversableAggregating[E, ITR[e] <: Iterable[e]](equality: Equality[E]): Aggregating[ITR[E]] =
+    aggregatingNatureOfGenTraversable(equality)
 
 }
 

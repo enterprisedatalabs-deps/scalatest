@@ -39,7 +39,7 @@ trait AccumulationLowPriorityImplicits {
     * For more information and examples, see the <a href="Or.html#usingCombined">Using <code>combined</code></a> section of the main documentation for class <code>Or</code>.
     * </p>
     */
-  implicit def convertIterableOnceToCombinable[G, ERR, EVERY[b] <: Every[b], ITRONCE[+e] <: IterableOnce[e]](xs: ITRONCE[G Or EVERY[ERR]])(implicit cbf: CanBuildFrom[ITRONCE[G Or EVERY[ERR]], G, ITRONCE[G]]): Combinable[G, ERR, ITRONCE] =
+  implicit def convertGenTraversableOnceToCombinable[G, ERR, EVERY[b] <: Every[b], ITRONCE[+e] <: IterableOnce[e]](xs: ITRONCE[G Or EVERY[ERR]])(implicit cbf: CanBuildFrom[ITRONCE[G Or EVERY[ERR]], G, ITRONCE[G]]): Combinable[G, ERR, ITRONCE] =
     new Combinable[G, ERR, ITRONCE] {
 
       def combined: ITRONCE[G] Or Every[ERR] = {
@@ -60,7 +60,7 @@ trait AccumulationLowPriorityImplicits {
       }
     }
 
-  implicit def convertIterableOnceToCombinable3[E, ITRONCE[+e] <: IterableOnce[e]](xs: ITRONCE[Bad[Every[E]]]): Combinable[Nothing, E, ITRONCE] =
+  implicit def convertGenTraversableOnceToCombinable3[E, ITRONCE[+e] <: IterableOnce[e]](xs: ITRONCE[Bad[Every[E]]]): Combinable[Nothing, E, ITRONCE] =
     new Combinable[Nothing, E, ITRONCE] {
       override def combined: Or[ITRONCE[Nothing], Every[E]] = {
         val either: Either[Every[E], ITRONCE[Nothing]] =
@@ -151,7 +151,7 @@ trait Accumulation extends AccumulationLowPriorityImplicits {
       }
     }
 
-  implicit def convertIterableOnceToCombinable2[E, ITRONCE[+e] <: Iterable[e]](xs: ITRONCE[Good[E]])(implicit cbf: CanBuildFrom[ITRONCE[Good[E]], Good[E], ITRONCE[Good[E]]]): Combinable[E, Nothing, ITRONCE] =
+  implicit def convertGenTraversableOnceToCombinable2[E, ITRONCE[+e] <: Iterable[e]](xs: ITRONCE[Good[E]])(implicit cbf: CanBuildFrom[ITRONCE[Good[E]], Good[E], ITRONCE[Good[E]]]): Combinable[E, Nothing, ITRONCE] =
     new Combinable[E, Nothing, ITRONCE] {
       override def combined: Or[ITRONCE[E], Every[Nothing]] = {
         // So now I have an empty builder
@@ -180,7 +180,7 @@ trait Accumulation extends AccumulationLowPriorityImplicits {
    *
    * <p>
    * Note: This implicit is required for <code>Set</code>s because although <code>Set</code>s are <code>IterableOnce</code>s, they aren't covariant, so 
-   * the implicit conversion provided by <code>convertIterableOnceToCombinable</code> will not be applied, because it only works on <em>covariant</em>
+   * the implicit conversion provided by <code>convertGenTraversableOnceToCombinable</code> will not be applied, because it only works on <em>covariant</em>
    * <code>IterableOnce</code>s.
    * </p>
    */
@@ -213,7 +213,7 @@ trait Accumulation extends AccumulationLowPriorityImplicits {
    *
    * <p>
    * Note: This implicit is required for <code>Set</code>s because although <code>Set</code>s are <code>IterableOnce</code>s, they aren't covariant, so 
-   * the implicit conversion provided by <code>convertIterableOnceToCombinableNothing</code> will not be applied, because it only works on <em>covariant</em>
+   * the implicit conversion provided by <code>convertGenTraversableOnceToCombinableNothing</code> will not be applied, because it only works on <em>covariant</em>
    * <code>IterableOnce</code>s.
    * </p>
    */
@@ -320,7 +320,7 @@ trait Accumulation extends AccumulationLowPriorityImplicits {
    * the main documentation for class <code>Or</code>.
    * </p>
    */
-  implicit def convertIterableOnceToValidatable[G, ITRONCE[e] <: IterableOnce[e]](xs: ITRONCE[G]): TravValidatable[G, ITRONCE] = 
+  implicit def convertGenTraversableOnceToValidatable[G, ITRONCE[e] <: IterableOnce[e]](xs: ITRONCE[G]): TravValidatable[G, ITRONCE] = 
 
     new TravValidatable[G, ITRONCE] {
 

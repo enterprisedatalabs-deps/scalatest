@@ -149,7 +149,7 @@ object Size {
    * @tparam ITR any subtype of <code>org.scalactic.ColCompatHelper.Iterable</code>
    * @return <code>Size[ITR]</code> that supports <code>org.scalactic.ColCompatHelper.Iterable</code> in <code>have size</code> syntax
    */
-  implicit def sizeOfIterable[ITR <: Iterable[_]]: Size[ITR] = 
+  implicit def sizeOfGenTraversable[ITR <: Iterable[_]]: Size[ITR] = 
     new Size[ITR] {
       def sizeOf(itr: ITR): Long = itr.size
     }

@@ -26,7 +26,7 @@ class CollectingSpec extends AnyFunSpec with Matchers {
   describe("The implicit Containing providers") {
     it("should provide a working iterableFrom method") {
 
-      Collecting.collectingNatureOfIterable[Int, List].iterableFrom(List(1, 2, 3)) shouldEqual List(1, 2, 3)
+      Collecting.collectingNatureOfGenTraversable[Int, List].iterableFrom(List(1, 2, 3)) shouldEqual List(1, 2, 3)
 
       Collecting.collectingNatureOfArray[Int].iterableFrom(Array(1, 2, 3)) shouldEqual List(1, 2, 3)
 
