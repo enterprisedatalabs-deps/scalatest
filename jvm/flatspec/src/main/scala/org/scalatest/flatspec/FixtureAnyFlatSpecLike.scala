@@ -1962,10 +1962,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def in(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def in(testFun: () => Any /* Assertion */)(using pos: source.Position): Unit = {
       inImpl(testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def in(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => inImpl(testFun, p) }) } 
+    //DOTTY-ONLY }
 
     private final def ignoreImpl(testFun: () => Any /* Assertion */, pos: source.Position): Unit = {
       registerTestToIgnore(verb.trim + " " + rest.trim, List(), "ignore", new NoArgTestWrapper(testFun), pos)
@@ -1992,10 +1994,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def ignore(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def ignore(testFun: () => Any /* Assertion */)(using pos: source.Position): Unit = {
       ignoreImpl(testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def ignore(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => ignoreImpl(testFun, p) }) } 
+    //DOTTY-ONLY }
 
     /**
      * Supports the registration of one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
@@ -2018,10 +2022,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def in(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def in(testFun: FixtureParam => Any /* Assertion */)(using pos: source.Position): Unit = {
       registerTestToRun(verb.trim + " " + rest.trim, List(), "in", testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def in(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => registerTestToRun(verb.trim + " " + rest.trim, List(), "in", testFun, p) }) } 
+    //DOTTY-ONLY }
 
     /**
      * Supports the registration of ignored, one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
@@ -2044,130 +2050,25 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def ignore(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def ignore(testFun: FixtureParam => Any /* Assertion */)(using pos: source.Position): Unit = {
       registerTestToIgnore(verb.trim + " " + rest.trim, List(), "ignore", testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def ignore(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => registerTestToIgnore(verb.trim + " " + rest.trim, List(), "ignore", testFun, p) }) } 
+    //DOTTY-ONLY }
   }
 
-  // SKIP-DOTTY-START
   import scala.language.implicitConversions
-  // SKIP-DOTTY-END
 
   /**
-  // SKIP-DOTTY-START
    * Implicitly converts an object of type <code>ResultOfStringPassedToVerb</code> to an
-  // SKIP-DOTTY-END
-  //DOTTY-ONLY  * Converts an object of type <code>ResultOfStringPassedToVerb</code> to an 
    * <code>InAndIgnoreMethods</code>, to enable <code>in</code> and <code>ignore</code>
    * methods to be invokable on that object.
    *
    * @param resultOfStringPassedToVerb an <code>ResultOfStringPassedToVerb</code> instance
    */
-  // SKIP-DOTTY-START
   protected implicit def convertToInAndIgnoreMethods(resultOfStringPassedToVerb: ResultOfStringPassedToVerb): InAndIgnoreMethods =
-  // SKIP-DOTTY-END
-  //DOTTY-ONLY protected def convertToInAndIgnoreMethods(resultOfStringPassedToVerb: ResultOfStringPassedToVerb): InAndIgnoreMethods =
     new InAndIgnoreMethods(resultOfStringPassedToVerb)
-  
-  //DOTTY-ONLY /**
-  //DOTTY-ONLY  * Extension methods for `ResultOfStringPassedToVerb` providing `in` and `ignore` for Dotty.
-  //DOTTY-ONLY  * Enables syntax like `"A Stack" must "pop values" in { () => ... }` and `"A Stack" must "pop values" ignore { () => ... }`.
-  //DOTTY-ONLY  */
-  //DOTTY-ONLY extension (resultOfStringPassedToVerb: ResultOfStringPassedToVerb) {
-  //DOTTY-ONLY  /**
-  //DOTTY-ONLY    * Supports the registration of no-arg tests in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" in { () => ... }
-  //DOTTY-ONLY    *                                                        ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of test registration, see the <a href="FixtureAnyFlatSpec.html">main documentation</a>
-  //DOTTY-ONLY    * for trait <code>FixtureAnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def in(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethods(resultOfStringPassedToVerb).in(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY /**
-  //DOTTY-ONLY    * Supports the registration of one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" in { fixture => ... }
-  //DOTTY-ONLY    *                                                        ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of test registration, see the <a href="FixtureAnyFlatSpec.html">main documentation</a>
-  //DOTTY-ONLY    * for trait <code>FixtureAnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def in(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethods(resultOfStringPassedToVerb).in(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY /**
-  //DOTTY-ONLY    * Supports the registration of ignored, no-arg tests in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" ignore { () => ... }
-  //DOTTY-ONLY    *                                                        ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of ignored test registration, see the <a href="AnyFlatSpec.html#IgnoredTests">Ignored tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def ignore(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethods(resultOfStringPassedToVerb).ignore(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY /**
-  //DOTTY-ONLY    * Supports the registration of ignored, one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" ignore { fixture => ... }
-  //DOTTY-ONLY    *                                                        ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of ignored test registration, see the <a href="AnyFlatSpec.html#IgnoredTests">Ignored tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def ignore(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethods(resultOfStringPassedToVerb).ignore(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY }
 
   /**
    * Class that supports tagged test registration in shorthand form.
@@ -2242,10 +2143,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def in(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def in(testFun: () => Any /* Assertion */)(using pos: source.Position): Unit = {
       inImpl(testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def in(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => inImpl(testFun, p) }) } 
+    //DOTTY-ONLY }
 
     private final def ignoreImpl(testFun: () => Any /* Assertion */, pos: source.Position): Unit = {
       registerTestToIgnore(verb.trim + " " + rest.trim, tagsList, "ignore", new NoArgTestWrapper(testFun), pos)
@@ -2274,10 +2177,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def ignore(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def ignore(testFun: () => Any /* Assertion */)(using pos: source.Position): Unit = {
       ignoreImpl(testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def ignore(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => ignoreImpl(testFun, p) }) } 
+    //DOTTY-ONLY }
 
     /**
      * Supports the registration of tagged, one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
@@ -2300,10 +2205,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def in(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def in(testFun: FixtureParam => Any /* Assertion */)(using pos: source.Position): Unit = {
       registerTestToRun(verb.trim + " " + rest.trim, tagsList, "in", testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def in(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => registerTestToRun(verb.trim + " " + rest.trim, tagsList, "in", testFun, p) }) } 
+    //DOTTY-ONLY }
 
     /**
      * Supports the registration of tagged, ignored, one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
@@ -2328,10 +2235,12 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
      */
     // SKIP-DOTTY-START
     def ignore(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
-    // SKIP-DOTTY-END
-    //DOTTY-ONLY def ignore(testFun: FixtureParam => Any /* Assertion */)(using pos: source.Position): Unit = {
       registerTestToIgnore(verb.trim + " " + rest.trim, tagsList, "ignore", testFun, pos)
     }
+    // SKIP-DOTTY-END
+    //DOTTY-ONLY inline infix def ignore(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => registerTestToIgnore(verb.trim + " " + rest.trim, tagsList, "ignore", testFun, p) }) } 
+    //DOTTY-ONLY }
   }
 
   /**
@@ -2341,121 +2250,8 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
    *
    * @param resultOfTaggedAsInvocation an <code>ResultOfTaggedAsInvocation</code> instance
    */
-  /**
-  // SKIP-DOTTY-START
-   * Implicitly converts an object of type `ResultOfTaggedAsInvocation` to an
-  // SKIP-DOTTY-END
-  //DOTTY-ONLY  * Converts an object of type `ResultOfTaggedAsInvocation` to an  
-   * `InAndIgnoreMethodsAfterTaggedAs`, to enable `in` and `ignore` methods to be invokable on that object.
-   */
-  // SKIP-DOTTY-START
   protected implicit def convertToInAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation: ResultOfTaggedAsInvocation): InAndIgnoreMethodsAfterTaggedAs =
-  // SKIP-DOTTY-END
-  //DOTTY-ONLY protected def convertToInAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation: ResultOfTaggedAsInvocation): InAndIgnoreMethodsAfterTaggedAs =
     new InAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation)
-
-  //DOTTY-ONLY /**
-  //DOTTY-ONLY  * Extension methods for `ResultOfTaggedAsInvocation` providing `in` and `ignore` for Dotty.
-  //DOTTY-ONLY  * Enables syntax like `"A Stack" must "pop values" taggedAs(SlowTest) in { ... }` and `"A Stack" must "pop values" taggedAs(SlowTest) ignore { ... }`.
-  //DOTTY-ONLY  */
-  //DOTTY-ONLY extension (resultOfTaggedAsInvocation: ResultOfTaggedAsInvocation) {
-  //DOTTY-ONLY   /**
-  //DOTTY-ONLY    * Supports the registration of tagged, no-arg tests in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" taggedAs(SlowTest) in { () => ... }
-  //DOTTY-ONLY    *                                                                           ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of tagged test registration, see the <a href="AnyFlatSpec.html#TaggingTests">Tagging tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def in(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation).in(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY   /**
-  //DOTTY-ONLY    * Supports the registration of tagged, one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" taggedAs(SlowTest) in { fixture => ... }
-  //DOTTY-ONLY    *                                                                           ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of tagged test registration, see the <a href="AnyFlatSpec.html#TaggingTests">Tagging tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def in(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation).in(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY   /**
-  //DOTTY-ONLY    * Supports the registration of tagged, ignored, no-arg tests in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" taggedAs(SlowTest) ignore { () => ... }
-  //DOTTY-ONLY    *                                                                           ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of ignored test registration, see the <a href="AnyFlatSpec.html#IgnoredTests">Ignored tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * For examples of tagged test registration, see the <a href="AnyFlatSpec.html#TaggingTests">Tagging tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def ignore(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation).ignore(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY   /**
-  //DOTTY-ONLY    * Supports the registration of tagged, ignored, one-arg tests (tests that take a <code>FixtureParam</code> parameter) in shorthand form.
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * This method supports syntax such as the following:
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <pre class="stHighlight">
-  //DOTTY-ONLY    * "A Stack" must "pop values in last-in-first-out order" taggedAs(SlowTest) ignore { fixture => ... }
-  //DOTTY-ONLY    *                                                                           ^
-  //DOTTY-ONLY    * </pre>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * <p>
-  //DOTTY-ONLY    * For examples of ignored test registration, see the <a href="AnyFlatSpec.html#IgnoredTests">Ignored tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * For examples of tagged test registration, see the <a href="AnyFlatSpec.html#TaggingTests">Tagging tests section</a>
-  //DOTTY-ONLY    * in the main documentation for trait <code>AnyFlatSpec</code>.
-  //DOTTY-ONLY    * </p>
-  //DOTTY-ONLY    *
-  //DOTTY-ONLY    * @param testFun the test function
-  //DOTTY-ONLY    */
-  //DOTTY-ONLY   inline infix def ignore(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = 
-  //DOTTY-ONLY     ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) =>
-  //DOTTY-ONLY       convertToInAndIgnoreMethodsAfterTaggedAs(resultOfTaggedAsInvocation).ignore(testFun)(using p)
-  //DOTTY-ONLY     }) }
-  //DOTTY-ONLY }
 
   /**
    * Supports the shorthand form of test registration.
@@ -2479,10 +2275,7 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
    * the function, respectively).
    * </p>
    */
-  // SKIP-DOTTY-START 
   protected implicit val shorthandTestRegistrationFunction: StringVerbStringInvocation =
-  // SKIP-DOTTY-END
-  //DOTTY-ONLY protected val shorthandTestRegistrationFunction: StringVerbStringInvocation =
     new StringVerbStringInvocation {
       def apply(subject: String, verb: String, rest: String, pos: source.Position): ResultOfStringPassedToVerb = {
         // SKIP-SCALATESTJS,NATIVE-START
@@ -2509,7 +2302,6 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
         }
       }
     }
-  //DOTTY-ONLY given StringVerbStringInvocation = shorthandTestRegistrationFunction
 
   // TODO: Get rid of unusedfixture, and use NoArgTestFunction instead
 
@@ -2533,18 +2325,14 @@ trait FixtureAnyFlatSpecLike extends org.scalatest.FixtureTestSuite with ShouldV
    * subject description (the  parameter to the function) and returns a <code>BehaveWord</code>.
    * </p>
    */
-  // SKIP-DOTTY-START 
   protected implicit val shorthandSharedTestRegistrationFunction: StringVerbBehaveLikeInvocation =
-  // SKIP-DOTTY-END
-  //DOTTY-ONLY protected val shorthandSharedTestRegistrationFunction: StringVerbBehaveLikeInvocation =
     new StringVerbBehaveLikeInvocation {
       def apply(subject: String, pos: source.Position): BehaveWord = {
         registerFlatBranch(subject, Resources.shouldCannotAppearInsideAnIn, sourceFileName, "apply", 5, 0, Some(pos))
         new BehaveWord
       }
     }
-  //DOTTY-ONLY given StringVerbBehaveLikeInvocation = shorthandSharedTestRegistrationFunction
-  
+
   /**
    * Register a test to ignore, which has the given spec text, optional tags, and test function value that takes no arguments.
    * This method will register the test for later ignoring via an invocation of one of the <code>execute</code>
