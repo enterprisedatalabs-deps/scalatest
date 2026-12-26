@@ -65,7 +65,7 @@ trait AsyncResourceManagerFixture { this: FixtureAsyncTestSuite =>
    * @param test the asynchronous test function that receives the `Using.Manager`
    * @return a `FutureOutcome` representing the result of the test
    */
-  protected def withFixture(test: OneArgAsyncTest): FutureOutcome = {
+  def withFixture(test: OneArgAsyncTest): FutureOutcome = {
     val manager = new Using.Manager()
     try {
       val futureOutcome = withFixture(test.toNoArgAsyncTest(manager))
