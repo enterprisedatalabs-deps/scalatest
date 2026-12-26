@@ -436,7 +436,7 @@ Tags to include and exclude: -n "CheckinTests FunctionalTests" -l "SlowTests Net
             report(SuiteStarting(tracker.nextOrdinal(), suite.suiteName, suite.suiteId, Some(suiteClassName), formatter, Some(TopOfClass(suiteClassName))))
 
             try {
-              val status = suite.run(None, Args(report, Stopper.default, filter, configMap, None, tracker, false, None, None))
+              val status = suite.run(None, Args(report, Stopper.default, filter, configMap, None, tracker, Set.empty, false, None, None))
 
               val formatter = formatterForSuiteCompleted(suite)
 

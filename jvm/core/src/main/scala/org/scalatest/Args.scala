@@ -17,6 +17,7 @@ package org.scalatest
 
 import org.scalactic.Requirements._
 import org.scalatest.time.{Seconds, Span}
+import scala.annotation.meta.getter
 
 /**
  * Arguments bundle passed to four of ScalaTest's lifecycle methods: <code>run</code>, <code>runNestedSuites</code>,
@@ -45,6 +46,7 @@ import org.scalatest.time.{Seconds, Span}
  * @param distributor an optional <code>Distributor</code>, into which to put nested <code>Suite</code>s to be executed
  *              by another entity, such as concurrently by a pool of threads. If <code>None</code>, nested <code>Suite</code>s will be executed sequentially.
  * @param tracker a <code>Tracker</code> tracking <code>Ordinal</code>s being fired by the current thread.
+ * @param chosenStyles no longer used: ScalaTest ignores it. Chosen styles were removed in 3.3.0, because each style trait is available as its own module.
  * @param runTestInNewInstance a flag used to pass information between run methods
  *           in <a href="OneInstancePerTest.html"><code>OneInstancePerTest</code></a> and <a href="ParallelTestExecution.html"><code>ParallelTestExecution</code></a>.
  * @param distributedTestSorter an optional <a href="DistributedTestSorter.html"><code>DistributedTestSorter</code></a> used by <code>ParallelTestExecution</code> to sort the events
@@ -61,10 +63,12 @@ case class Args(
   configMap: ConfigMap = ConfigMap.empty,
   distributor: Option[Distributor] = None,
   tracker: Tracker = Tracker.default,
+  @(deprecated @getter)("Chosen styles are no longer supported. ScalaTest ignores this parameter; it will be removed in a future version.", "3.3.0")
+  chosenStyles: Set[String] = Set.empty,
   runTestInNewInstance: Boolean = false,
   distributedTestSorter: Option[DistributedTestSorter] = None,
   distributedSuiteSorter: Option[DistributedSuiteSorter] = None
 ) {
     requireNonNull(reporter, stopper, filter, configMap, distributor, tracker,
-                   distributedTestSorter, distributedSuiteSorter)
+                   chosenStyles, distributedTestSorter, distributedSuiteSorter)
 }
