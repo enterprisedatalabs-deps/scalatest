@@ -27,163 +27,6 @@ import java.util.concurrent.atomic.AtomicReference
  */
 trait Configuration {
 
-  import Configuration.{PropertyCheckConfiguration, PropertyCheckConfigParam, 
-                        MinSuccessful, MaxDiscardedFactor, MinSize, SizeRange, Workers}
-  
-  /**
-   * Returns a <code>MinSuccessful</code> property check configuration parameter containing the passed value, which specifies the minimum number of successful
-   * property evaluations required for the property to pass.
-   *
-   */
-  def minSuccessful(value: PosInt): MinSuccessful = new MinSuccessful(value)
-
-  /**
-   * Returns a <code>MaxDiscardedFactor</code> property check configuration parameter containing the passed value, which specifies the factor of discarded
-   * property evaluations allowed during property evaluation.
-   *
-   */
-  def maxDiscardedFactor(value: PosZDouble): MaxDiscardedFactor = MaxDiscardedFactor(value)
-
-  /**
-   * Returns a <code>MinSize</code> property check configuration parameter containing the passed value, which specifies the minimum size parameter to
-   * provide to ScalaCheck, which it will use when generating objects for which size matters (such as
-   * strings or lists).
-   *
-   */
-  def minSize(value: PosZInt): MinSize = new MinSize(value)
-
-  /**
-   * Returns a <code>SizeRange</code> property check configuration parameter containing the passed value, that (with minSize) specifies the maximum size parameter to
-   * provide to ScalaCheck, which it will use when generating objects for which size matters (such as
-   * strings or lists).
-   *
-   * <p>
-   * Note that the size range is added to minSize in order to calculate the maximum size passed to ScalaCheck.
-   * Using a range allows compile-time checking of a non-negative number being specified.
-   * </p>
-   *
-   * @author Bill Venners
-   */
-  def sizeRange(value: PosZInt): SizeRange = SizeRange(value)
-
-  /**
-   * Returns a <code>Workers</code> property check configuration parameter containing the passed value, which specifies the number of worker threads
-   * to use when evaluating a property.
-   *
-   */
-  def workers(value: PosInt): Workers = new Workers(value)
-
-  /**
-    * Given some optional [[PropertyCheckConfigParam]]s and a [[PropertyCheckConfiguration]], compute the resulting
-    * [[Configuration.Parameter]].
-    *
-    * This function deals with resolving the various forms of these configuration values, into a consistent form
-    * suitable for using in properties.
-    *
-    * Duplicate [[PropertyCheckConfigParam]] entries are not permitted in the `configParams` list.
-    *
-    * @param configParams optionally, some parameters that differ from the provided `c`
-    * @param c a configuration object, describing how to run property evaluations
-    * @return a fully-set-up [[Configuration.Parameter]] object, ready to evaluate properties with.
-    */
-  private[scalatest] def getParameter(configParams: Seq[PropertyCheckConfigParam], config: PropertyCheckConfiguration): Configuration.Parameter = {
-
-    var minSuccessful: Option[Int] = None
-    var maxDiscardedFactor: Option[Double] = None
-    var pminSize: Option[Int] = None
-    var psizeRange: Option[Int] = None
-    var pworkers: Option[Int] = None
-
-    var minSuccessfulTotalFound = 0
-    var maxDiscardedTotalFound = 0
-    var maxDiscardedFactorTotalFound = 0
-    var minSizeTotalFound = 0
-    var sizeRangeTotalFound = 0
-    var workersTotalFound = 0
-
-    for (configParam <- configParams) {
-      configParam match {
-        case MinSuccessful(value) =>
-          minSuccessful = Some(value)
-          minSuccessfulTotalFound += 1 
-        case MaxDiscardedFactor(value) =>
-          maxDiscardedFactor = Some(value)
-          maxDiscardedFactorTotalFound += 1
-        case MinSize(value) =>
-          pminSize = Some(value)
-          minSizeTotalFound += 1
-        case SizeRange(value) =>
-          psizeRange = Some(value)
-          sizeRangeTotalFound += 1
-        case Workers(value) =>
-          pworkers = Some(value)
-          workersTotalFound += 1
-      }
-    }
-
-    if (minSuccessfulTotalFound > 1)
-      throw new IllegalArgumentException("can pass at most one MinSuccessful config parameters, but " + minSuccessfulTotalFound + " were passed")
-    val maxDiscardedAndFactorTotalFound = maxDiscardedTotalFound + maxDiscardedFactorTotalFound
-    if (maxDiscardedAndFactorTotalFound > 1)
-      throw new IllegalArgumentException("can pass at most one MaxDiscarded or MaxDiscardedFactor config parameters, but " + maxDiscardedAndFactorTotalFound + " were passed")
-    if (minSizeTotalFound > 1)
-      throw new IllegalArgumentException("can pass at most one MinSize config parameters, but " + minSizeTotalFound + " were passed")
-    if (sizeRangeTotalFound > 1)
-      throw new IllegalArgumentException("can pass at most one SizeRange config parameters, but " + sizeRangeTotalFound + " were passed")
-    if (workersTotalFound > 1)
-      throw new IllegalArgumentException("can pass at most one Workers config parameters, but " + workersTotalFound + " were passed")
-
-    val minSuccessfulTests: Int = minSuccessful.getOrElse(config.minSuccessful)
-
-    val minSize: Int = pminSize.getOrElse(config.minSize)
-
-    val maxSize = psizeRange.getOrElse(config.sizeRange.value) + minSize
-
-    val maxDiscardRatio: Float = maxDiscardedFactor.getOrElse(config.maxDiscardedFactor.value).toFloat
-
-    val param =
-      Configuration.Parameter(
-        PosInt.from(minSuccessfulTests).getOrElse(config.minSuccessful),
-        PosZDouble.from(maxDiscardRatio).getOrElse(config.maxDiscardedFactor),
-        PosZInt.from(minSize).getOrElse(config.minSize),
-        PosZInt.from(maxSize - minSize).getOrElse(config.sizeRange),
-        PosInt.from(pworkers.getOrElse(config.workers)).getOrElse(config.workers)
-      )
-
-    if(
-      param.minSuccessful.value <= 0 ||
-      param.maxDiscardedFactor.value <= 0 ||
-      param.minSize.value < 0 ||
-      maxSize < param.minSize.value ||
-      param.workers.value <= 0
-    ) throw new IllegalArgumentException("Invalid test parameters")
-
-    param
-  }
-
-  // SKIP-DOTTY-START
-  import scala.language.implicitConversions
-
-  /**
-   * Implicit <code>PropertyCheckConfig</code> value providing default configuration values.
-   */
-  implicit val generatorDrivenConfig: PropertyCheckConfiguration = PropertyCheckConfiguration()
-  // SKIP-DOTTY-END
-
-  //DOTTY-ONLY val generatorDrivenConfig: PropertyCheckConfiguration = PropertyCheckConfiguration()
-  //DOTTY-ONLY /**
-  //DOTTY-ONLY  * Given <code>PropertyCheckConfig</code> value providing default configuration values.
-  //DOTTY-ONLY  */
-  //DOTTY-ONLY given PropertyCheckConfiguration = generatorDrivenConfig
-}
-
-/**
- * Companion object that facilitates the importing of <code>Configuration</code> members as
- * an alternative to mixing it in. One use case is to import <code>Configuration</code> members so you can use
- * them in the Scala interpreter.
- */
-object Configuration extends Configuration {
-
   /**
     * Internal utility functions for converting between old-style discard-count
     * configuration and the new-style [[MaxDiscardedFactor]] ratio.
@@ -231,6 +74,8 @@ object Configuration extends Configuration {
                                         sizeRange: PosZInt = PosZInt(100),
                                         workers: PosInt = PosInt(1))
 
+  import scala.language.implicitConversions
+
   /**
    * Abstract class defining a family of configuration parameters for property checks.
    * 
@@ -243,7 +88,7 @@ object Configuration extends Configuration {
    * @author Bill Venners
    */
   sealed abstract class PropertyCheckConfigParam extends Product with Serializable
-
+  
   /**
    * A <code>PropertyCheckConfigParam</code> that specifies the minimum number of successful
    * property evaluations required for the property to pass.
@@ -341,7 +186,151 @@ object Configuration extends Configuration {
    *
    * @author Bill Venners
    */
-  case class Workers(value: PosInt) extends PropertyCheckConfigParam                                      
+  case class Workers(value: PosInt) extends PropertyCheckConfigParam
+  
+  /**
+   * Returns a <code>MinSuccessful</code> property check configuration parameter containing the passed value, which specifies the minimum number of successful
+   * property evaluations required for the property to pass.
+   *
+   */
+  def minSuccessful(value: PosInt): MinSuccessful = new MinSuccessful(value)
+
+  /**
+   * Returns a <code>MaxDiscardedFactor</code> property check configuration parameter containing the passed value, which specifies the factor of discarded
+   * property evaluations allowed during property evaluation.
+   *
+   */
+  def maxDiscardedFactor(value: PosZDouble): MaxDiscardedFactor = MaxDiscardedFactor(value)
+
+  /**
+   * Returns a <code>MinSize</code> property check configuration parameter containing the passed value, which specifies the minimum size parameter to
+   * provide to ScalaCheck, which it will use when generating objects for which size matters (such as
+   * strings or lists).
+   *
+   */
+  def minSize(value: PosZInt): MinSize = new MinSize(value)
+
+  /**
+   * Returns a <code>SizeRange</code> property check configuration parameter containing the passed value, that (with minSize) specifies the maximum size parameter to
+   * provide to ScalaCheck, which it will use when generating objects for which size matters (such as
+   * strings or lists).
+   *
+   * <p>
+   * Note that the size range is added to minSize in order to calculate the maximum size passed to ScalaCheck.
+   * Using a range allows compile-time checking of a non-negative number being specified.
+   * </p>
+   *
+   * @author Bill Venners
+   */
+  def sizeRange(value: PosZInt): SizeRange = SizeRange(value)
+
+  /**
+   * Returns a <code>Workers</code> property check configuration parameter containing the passed value, which specifies the number of worker threads
+   * to use when evaluating a property.
+   *
+   */
+  def workers(value: PosInt): Workers = new Workers(value)
+
+  /**
+    * Given some optional [[PropertyCheckConfigParam]]s and a [[PropertyCheckConfiguration]], compute the resulting
+    * [[Configuration.Parameter]].
+    *
+    * This function deals with resolving the various forms of these configuration values, into a consistent form
+    * suitable for using in properties.
+    *
+    * Duplicate [[PropertyCheckConfigParam]] entries are not permitted in the `configParams` list.
+    *
+    * @param configParams optionally, some parameters that differ from the provided `c`
+    * @param c a configuration object, describing how to run property evaluations
+    * @return a fully-set-up [[Configuration.Parameter]] object, ready to evaluate properties with.
+    */
+  def getParameter(configParams: Seq[Configuration#PropertyCheckConfigParam], config: PropertyCheckConfiguration): Configuration.Parameter = {
+
+    var minSuccessful: Option[Int] = None
+    var maxDiscardedFactor: Option[Double] = None
+    var pminSize: Option[Int] = None
+    var psizeRange: Option[Int] = None
+    var pworkers: Option[Int] = None
+
+    var minSuccessfulTotalFound = 0
+    var maxDiscardedTotalFound = 0
+    var maxDiscardedFactorTotalFound = 0
+    var minSizeTotalFound = 0
+    var sizeRangeTotalFound = 0
+    var workersTotalFound = 0
+
+    for (configParam <- configParams) {
+      configParam match {
+        case param: Configuration#MinSuccessful =>
+          minSuccessful = Some(param.value)
+          minSuccessfulTotalFound += 1
+        case param: Configuration#MaxDiscardedFactor =>
+          maxDiscardedFactor = Some(param.value)
+          maxDiscardedFactorTotalFound += 1
+        case param: Configuration#MinSize =>
+          pminSize = Some(param.value)
+          minSizeTotalFound += 1
+        case param: Configuration#SizeRange =>
+          psizeRange = Some(param.value)
+          sizeRangeTotalFound += 1
+        case param: Configuration#Workers =>
+          pworkers = Some(param.value)
+          workersTotalFound += 1
+      }
+    }
+
+    if (minSuccessfulTotalFound > 1)
+      throw new IllegalArgumentException("can pass at most one MinSuccessful config parameters, but " + minSuccessfulTotalFound + " were passed")
+    val maxDiscardedAndFactorTotalFound = maxDiscardedTotalFound + maxDiscardedFactorTotalFound
+    if (maxDiscardedAndFactorTotalFound > 1)
+      throw new IllegalArgumentException("can pass at most one MaxDiscarded or MaxDiscardedFactor config parameters, but " + maxDiscardedAndFactorTotalFound + " were passed")
+    if (minSizeTotalFound > 1)
+      throw new IllegalArgumentException("can pass at most one MinSize config parameters, but " + minSizeTotalFound + " were passed")
+    if (sizeRangeTotalFound > 1)
+      throw new IllegalArgumentException("can pass at most one SizeRange config parameters, but " + sizeRangeTotalFound + " were passed")
+    if (workersTotalFound > 1)
+      throw new IllegalArgumentException("can pass at most one Workers config parameters, but " + workersTotalFound + " were passed")
+
+    val minSuccessfulTests: Int = minSuccessful.getOrElse(config.minSuccessful)
+
+    val minSize: Int = pminSize.getOrElse(config.minSize)
+
+    val maxSize = psizeRange.getOrElse(config.sizeRange.value) + minSize
+
+    val maxDiscardRatio: Float = maxDiscardedFactor.getOrElse(config.maxDiscardedFactor.value).toFloat
+
+    val param =
+      Configuration.Parameter(
+        PosInt.from(minSuccessfulTests).getOrElse(config.minSuccessful),
+        PosZDouble.from(maxDiscardRatio).getOrElse(config.maxDiscardedFactor),
+        PosZInt.from(minSize).getOrElse(config.minSize),
+        PosZInt.from(maxSize - minSize).getOrElse(config.sizeRange),
+        PosInt.from(pworkers.getOrElse(config.workers)).getOrElse(config.workers)
+      )
+
+    if(
+      param.minSuccessful.value <= 0 ||
+      param.maxDiscardedFactor.value <= 0 ||
+      param.minSize.value < 0 ||
+      maxSize < param.minSize.value ||
+      param.workers.value <= 0
+    ) throw new IllegalArgumentException("Invalid test parameters")
+
+    param
+  }
+
+  /**
+   * Implicit <code>PropertyCheckConfig</code> value providing default configuration values.
+   */
+  implicit val generatorDrivenConfig: PropertyCheckConfiguration = PropertyCheckConfiguration()
+}
+
+/**
+ * Companion object that facilitates the importing of <code>Configuration</code> members as
+ * an alternative to mixing it in. One use case is to import <code>Configuration</code> members so you can use
+ * them in the Scala interpreter.
+ */
+object Configuration extends Configuration {
 
   /**
     * The parameters that define how a property evaluation should be executed.
