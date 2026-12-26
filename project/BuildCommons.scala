@@ -198,6 +198,7 @@ trait BuildCommons {
             "-m", "org.scalatest.funsuite",
             "-m", "org.scalatest.propspec",
             "-m", "org.scalatest.wordspec",
+            "-m", "usersource",
             "-oDIF",
             "-W", "120", "60",
             "-h", "target/html",
