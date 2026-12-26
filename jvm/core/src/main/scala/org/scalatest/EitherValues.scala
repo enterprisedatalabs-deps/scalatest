@@ -106,7 +106,10 @@ trait EitherValues extends Serializable {
    *
    * @param either the <code>Either</code> on which to add the <code>value</code> method
    */
-  implicit def convertEitherToValuable[L, R](either: Either[L, R])(implicit pos: source.Position): EitherValuable[L, R] = new EitherValuable(either, pos)
+  // SKIP-DOTTY-START
+  implicit def convertEitherToValuable[L, R](either: Either[L, R])(implicit pos: source.Position): Valuable[L, R] = new Valuable(either, pos)
+  // SKIP-DOTTY-END
+  //DOTTY-ONLY implicit def convertEitherToValuable[L, R](either: Either[L, R])(implicit pos: source.Position): EitherValuable[L, R] = new EitherValuable(either, pos)
 
   /**
    * Wrapper class that adds a <code>value</code> method to <code>LeftProjection</code>, allowing
@@ -194,6 +197,14 @@ trait EitherValues extends Serializable {
       }
     }
   }
+
+  // SKIP-DOTTY-START
+  /**
+   * The name the wrapper class of <code>Either</code> had in Scala 2 before 3.3.0. Please use <code>EitherValuable</code>, its name in both Scala 2 and Scala 3.
+   */
+  @deprecated("Please use EitherValuable instead, which is the name of the class in both Scala 2 and Scala 3.", "3.3.0")
+  class Valuable[L, R](either: Either[L, R], pos: source.Position) extends EitherValuable[L, R](either, pos)
+  // SKIP-DOTTY-END
 }
 
 /**

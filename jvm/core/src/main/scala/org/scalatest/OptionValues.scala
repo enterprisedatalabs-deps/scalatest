@@ -87,7 +87,10 @@ trait OptionValues {
    *
    * @param opt the <code>Option</code> on which to add the <code>value</code> method
    */
-  implicit def convertOptionToValuable[T](opt: Option[T])(implicit pos: source.Position): OptionValuable[T] = new OptionValuable(opt, pos)
+  // SKIP-DOTTY-START
+  implicit def convertOptionToValuable[T](opt: Option[T])(implicit pos: source.Position): Valuable[T] = new Valuable(opt, pos)
+  // SKIP-DOTTY-END
+  //DOTTY-ONLY implicit def convertOptionToValuable[T](opt: Option[T])(implicit pos: source.Position): OptionValuable[T] = new OptionValuable(opt, pos)
 
   /**
    * Wrapper class that adds a <code>value</code> method to <code>Option</code>, allowing
@@ -114,6 +117,14 @@ trait OptionValues {
       }
     }
   }
+
+  // SKIP-DOTTY-START
+  /**
+   * The name the wrapper class of <code>Option</code> had in Scala 2 before 3.3.0. Please use <code>OptionValuable</code>, its name in both Scala 2 and Scala 3.
+   */
+  @deprecated("Please use OptionValuable instead, which is the name of the class in both Scala 2 and Scala 3.", "3.3.0")
+  class Valuable[T](opt: Option[T], pos: source.Position) extends OptionValuable[T](opt, pos)
+  // SKIP-DOTTY-END
 }
 
 /**
