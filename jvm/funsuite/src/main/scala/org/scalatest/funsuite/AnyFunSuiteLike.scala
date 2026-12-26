@@ -152,11 +152,11 @@ trait AnyFunSuiteLike extends TestSuite with Informing with Notifying with Alert
     * @throws NullArgumentException if <code>testName</code> or any passed test tag is <code>null</code>
     */
   // SKIP-DOTTY-START
-  protected final def test(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+  protected def test(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
     testImpl(testName, testTags: _*)(testFun, pos)
   }
   // SKIP-DOTTY-END
-  //DOTTY-ONLY protected inline def test(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+  //DOTTY-ONLY inline def test(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
   //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => testImpl(testName, testTags: _*)(testFun, p) }) } 
   //DOTTY-ONLY }
 
@@ -186,11 +186,11 @@ trait AnyFunSuiteLike extends TestSuite with Informing with Notifying with Alert
     * @throws NotAllowedException if <code>testName</code> had been registered previously
     */
   // SKIP-DOTTY-START
-  protected final def ignore(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+  protected def ignore(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
     ignoreImpl(testName, testTags: _*)(testFun, pos)
   }
   // SKIP-DOTTY-END
-  //DOTTY-ONLY protected inline def ignore(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+  //DOTTY-ONLY inline def ignore(testName: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: source.Position): Unit = {
   //DOTTY-ONLY   ${ source.Position.withCallerPosition[Unit]('{pos}, '{(p: source.Position) => ignoreImpl(testName, testTags: _*)(testFun, p) }) } 
   //DOTTY-ONLY }
 

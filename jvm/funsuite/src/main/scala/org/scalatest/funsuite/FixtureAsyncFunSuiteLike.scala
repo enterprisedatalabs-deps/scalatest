@@ -126,7 +126,7 @@ trait FixtureAsyncFunSuiteLike extends org.scalatest.FixtureAsyncTestSuite with 
     }
     
     // SKIP-DOTTY-START
-    final def apply(testFun: FixtureParam => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
+    def apply(testFun: FixtureParam => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
       applyImpl(testFun, pos)
     }
     // SKIP-DOTTY-END
@@ -139,7 +139,7 @@ trait FixtureAsyncFunSuiteLike extends org.scalatest.FixtureAsyncTestSuite with 
     }
 
     // SKIP-DOTTY-START
-    final def apply(testFun: () => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
+    def apply(testFun: () => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
       applyImpl(testFun, pos)
     }
     // SKIP-DOTTY-END
@@ -171,7 +171,7 @@ trait FixtureAsyncFunSuiteLike extends org.scalatest.FixtureAsyncTestSuite with 
     }
     
     // SKIP-DOTTY-START
-    final def apply(testFun: FixtureParam => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
+    def apply(testFun: FixtureParam => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
       applyImpl(testFun, pos)
     }
     // SKIP-DOTTY-END
@@ -184,7 +184,7 @@ trait FixtureAsyncFunSuiteLike extends org.scalatest.FixtureAsyncTestSuite with 
     }
 
     // SKIP-DOTTY-START
-    final def apply(testFun: () => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
+    def apply(testFun: () => Future[compatible.Assertion])(implicit pos: source.Position): Unit = {
       applyImpl(testFun, pos)
     }
     // SKIP-DOTTY-END

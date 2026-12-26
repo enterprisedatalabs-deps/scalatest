@@ -142,7 +142,7 @@ trait FixtureAnyFunSuiteLike extends org.scalatest.FixtureTestSuite with Informi
     }
     
     // SKIP-DOTTY-START
-    final def apply(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    def apply(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
       applyImpl(testFun: FixtureParam => Any /* Assertion */, pos: source.Position)
     }
     // SKIP-DOTTY-END
@@ -161,7 +161,7 @@ trait FixtureAnyFunSuiteLike extends org.scalatest.FixtureTestSuite with Informi
     }
 
     // SKIP-DOTTY-START
-    final def apply(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    def apply(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
       applyImpl(testFun: () => Any /* Assertion */, pos: source.Position)
     }
     // SKIP-DOTTY-END
@@ -199,7 +199,7 @@ trait FixtureAnyFunSuiteLike extends org.scalatest.FixtureTestSuite with Informi
     }
     
     // SKIP-DOTTY-START
-    final def apply(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    def apply(testFun: FixtureParam => Any /* Assertion */)(implicit pos: source.Position): Unit = {
       applyImpl(testFun, pos)
     }
     // SKIP-DOTTY-END
@@ -218,7 +218,7 @@ trait FixtureAnyFunSuiteLike extends org.scalatest.FixtureTestSuite with Informi
     }
 
     // SKIP-DOTTY-START
-    final def apply(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
+    def apply(testFun: () => Any /* Assertion */)(implicit pos: source.Position): Unit = {
       applyImpl(testFun, pos)
     }
     // SKIP-DOTTY-END
